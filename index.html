@@ -139,5 +139,80 @@
   <body class="bg-light-background text-light-on-surface font-body antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+  
+<!--clean-ads:start-->
+<script>
+/* Clean ad placement (Nigeria PAYE style): top banner, big unit after the result,
+   one unit between sections, one before the FAQ, sticky bottom with a close button.
+   One unit per placement, no stacking, unfilled units collapse, sticky stays closed
+   for the session once dismissed. Reuses this site's existing ad key. */
+(function(){
+var KEY='52ed0b492b8dfee1b5b3cf2f7233f14b',W=300,H=250;
+if(!KEY||window.__cleanAds)return;window.__cleanAds=1;
+var css='.ca-wrap{margin:22px auto;padding:0 8px;text-align:center;clear:both;box-sizing:border-box;width:100%}'
++'.ca-lab{font:600 9px/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.45;margin-bottom:4px}'
++'.ca-box{margin:0 auto;overflow:hidden;position:relative;background:transparent}'
++'.ca-box iframe{border:0;display:block;transform-origin:top left}'
++'.ca-hide{display:none!important}'
++'.ca-sticky{position:fixed;left:50%;bottom:10px;z-index:9990;transform:translate(-50%,140%);transition:transform .35s ease;background:rgba(255,255,255,.96);border:1px solid rgba(0,0,0,.12);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:14px 10px 8px;margin:0;width:auto}'
++'.ca-sticky.ca-show{transform:translate(-50%,0)}'
++'.ca-close{position:absolute;top:2px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:#333;font-size:15px;line-height:1;cursor:pointer;padding:0}'
++'@media print{.ca-wrap{display:none!important}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function scaleFor(maxW,maxH){return Math.min(maxW/W,maxH/H,(window.innerWidth*0.94)/W);}
+function unit(name,maxW,maxH){
+ var wrap=document.createElement('aside');wrap.className='ca-wrap';wrap.setAttribute('aria-label','Advertisement');
+ wrap.dataset.placement=name;wrap.dataset.maxw=maxW;wrap.dataset.maxh=maxH;
+ var lab=document.createElement('div');lab.className='ca-lab';lab.textContent='Advertisement';wrap.appendChild(lab);
+ var box=document.createElement('div');box.className='ca-box';wrap.appendChild(box);
+ var f=document.createElement('iframe');f.title='Ad';f.width=W;f.height=H;f.scrolling='no';f.loading=name==='top'?'eager':'lazy';
+ f.srcdoc='<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;display:flex;justify-content:center;overflow:hidden}</style></head><body>'
+ +'<scr'+'ipt>atOptions={\'key\':\''+KEY+'\',\'format\':\'iframe\',\'height\':'+H+',\'width\':'+W+',\'params\':{}};</scr'+'ipt>'
+ +'<scr'+'ipt src="https://www.highperformanceformat.com/'+KEY+'/invoke.js"></scr'+'ipt></body></html>';
+ box.appendChild(f);fit(wrap);
+ [7000,14000].forEach(function(t){setTimeout(function(){try{var d=f.contentDocument;
+   var filled=d&&d.body&&Array.from(d.body.querySelectorAll('*')).some(function(el){var r=el.getBoundingClientRect();return r.width>50&&r.height>20;});
+   if(!filled&&t>7000){wrap.classList.add('ca-hide');if(name==='sticky')document.body.style.paddingBottom='';}
+ }catch(e){}},t);});
+ return wrap;
+}
+function fit(wrap){var s=scaleFor(+wrap.dataset.maxw,+wrap.dataset.maxh);var box=wrap.querySelector('.ca-box');
+ box.style.width=(W*s)+'px';box.style.height=(H*s)+'px';
+ var f=box.querySelector('iframe');f.style.transform='scale('+s+')';}
+window.addEventListener('resize',function(){document.querySelectorAll('.ca-wrap').forEach(fit);});
+function hideOld(){document.querySelectorAll('aside[aria-label="Advertisement"],.ad,[class*="ad-slot"],[id*="ad-slot"],[data-ad-slot],.ad-container,.sticky-ad,[class*="adfix-"]')
+ .forEach(function(el){if(!el.classList.contains('ca-wrap'))el.classList.add('ca-hide');});}
+function mainEl(){return document.querySelector('main')||document.body;}
+function topChild(el){var m=mainEl();while(el&&el.parentElement&&el.parentElement!==m&&el.parentElement!==document.body)el=el.parentElement;return el;}
+function heading(re){return Array.from(document.querySelectorAll('h1,h2,h3')).find(function(h){return re.test(h.textContent||'');});}
+function placed(name){return document.querySelector('.ca-wrap[data-placement="'+name+'"]');}
+function nearAd(el){return el&&((el.previousElementSibling&&el.previousElementSibling.classList&&el.previousElementSibling.classList.contains('ca-wrap'))||(el.nextElementSibling&&el.nextElementSibling.classList&&el.nextElementSibling.classList.contains('ca-wrap')));}
+function insert(){
+ hideOld();var m=mainEl();if(!m||m.children.length<2)return;
+ if(!placed('top')){var first=m.querySelector(':scope > section,:scope > div,:scope > article')||m.firstElementChild;
+   if(first)m.insertBefore(unit('top',728,110),first);}
+ if(!placed('result')){var r=document.querySelector('[id*="result" i],[class*="result" i],[id*="output" i],[class*="summary" i]')
+   ||heading(/result|breakdown|summary|your (pay|salary|tax|emi|loan|bill|return)/i);
+   if(r){var host=topChild(r);if(host&&host.parentElement&&!nearAd(host))host.after(unit('result',560,380));}}
+ if(!placed('faq')){var fh=heading(/faq|frequently asked/i);
+   if(fh){var fhost=topChild(fh.closest('section,article,div')||fh);
+     if(fhost&&fhost.parentElement&&!nearAd(fhost))fhost.before(unit('faq',340,300));}}
+ if(!placed('between')){var secs=Array.from(m.querySelectorAll(':scope > section,:scope > article')).filter(function(s){return s.offsetHeight>220;});
+   if(secs.length>=4){var mid=secs[Math.floor(secs.length/2)];
+     if(mid&&!nearAd(mid)&&!/faq|frequently/i.test(mid.textContent.slice(0,200)))mid.after(unit('between',340,300));}}
+ if(!placed('sticky')&&!sessionStorage.getItem('caClosed')){
+   var s=unit('sticky',468,100);s.classList.add('ca-sticky');
+   var b=document.createElement('button');b.className='ca-close';b.type='button';b.setAttribute('aria-label','Close ad');b.textContent='\u00d7';
+   b.onclick=function(){sessionStorage.setItem('caClosed','1');s.remove();document.body.style.paddingBottom='';};
+   s.appendChild(b);document.body.appendChild(s);
+   var show=function(){if(window.scrollY>500){s.classList.add('ca-show');document.body.style.paddingBottom=(s.offsetHeight+18)+'px';window.removeEventListener('scroll',show);}};
+   window.addEventListener('scroll',show,{passive:true});setTimeout(show,9000);}
+}
+insert();
+var tries=0;var iv=setInterval(function(){insert();if(++tries>40)clearInterval(iv);},4000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',insert);
+})();
+</script>
+<!--clean-ads:end-->
+</body>
 </html>
