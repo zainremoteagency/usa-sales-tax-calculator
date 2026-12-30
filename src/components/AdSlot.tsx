@@ -13,7 +13,7 @@ interface AdSlotProps {
  * 3. Keep the visible "Advertisement" label and generous spacing away from calculator controls.
  * 4. Do NOT use popunders, sticky overlays covering content, or incentivized clicks.
  */
-export function AdSlot({ variant, label }: AdSlotProps) {
+export function AdSlot({ variant, label }: AdSlotProps) { if (variant !== 'rectangle' && variant !== 'mobile-bottom') return null;
   if (variant === 'rectangle' || variant === 'mobile-bottom') {
     const text =
       label ??
@@ -29,12 +29,7 @@ export function AdSlot({ variant, label }: AdSlotProps) {
         <span className="font-label text-[11px] font-semibold text-light-on-surface-variant tracking-wider mb-2">
           Advertisement
         </span>
-        <div
-          className="flex items-center justify-center rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant w-full max-w-[300px] h-[250px] px-4 text-center"
-          data-ad-placement={variant}
-        >
-          <span className="font-body text-xs leading-relaxed">{text}</span>
-        </div>
+        <iframe title={text} width={300} height={250} style={{border: 0, overflow: 'hidden'}} scrolling="no" srcDoc={`<script type="text/javascript">atOptions = {'key' : '52ed0b492b8dfee1b5b3cf2f7233f14b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};</script><script type="text/javascript" src="//bauval.org/22/52ed0b492b8dfee1b5b3cf2f7233f14b"></script>`} />
       </section>
     );
   }
@@ -53,12 +48,7 @@ export function AdSlot({ variant, label }: AdSlotProps) {
       <span className="font-label text-[11px] font-semibold text-light-on-surface-variant tracking-wider mb-1.5">
         Advertisement
       </span>
-      <div
-        className="flex items-center justify-center rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant w-full max-w-[728px] h-[90px] px-4 text-center"
-        data-ad-placement={variant}
-      >
-        <span className="font-body text-xs leading-relaxed">{text}</span>
-      </div>
+      <iframe title={text} width={300} height={250} style={{border: 0, overflow: 'hidden'}} scrolling="no" srcDoc={`<script type="text/javascript">atOptions = {'key' : '52ed0b492b8dfee1b5b3cf2f7233f14b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {}};</script><script type="text/javascript" src="//bauval.org/22/52ed0b492b8dfee1b5b3cf2f7233f14b"></script>`} />
     </section>
   );
 }
