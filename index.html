@@ -141,6 +141,7 @@
     <script type="module" src="/src/main.tsx"></script>
   
 
+
 <!--clean-ads:start-->
 <script>
 /* Clean ad placement (Nigeria PAYE style): top banner, big unit after the result,
@@ -207,7 +208,7 @@ function insert(){
    var show=function(){if(window.scrollY>500){s.classList.add('ca-show');document.body.style.paddingBottom=(s.offsetHeight+18)+'px';window.removeEventListener('scroll',show);}};
    window.addEventListener('scroll',show,{passive:true});setTimeout(show,9000);}
 }
-insert();
+insert();var lastIns=0;window.addEventListener('scroll',function(){var n=Date.now();if(n-lastIns>1500){lastIns=n;insert();}},{passive:true});
 var tries=0;var iv=setInterval(function(){insert();if(++tries>40)clearInterval(iv);},4000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',insert);
 })();
