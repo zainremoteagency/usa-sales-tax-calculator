@@ -1,4 +1,4 @@
-import { Calculator, Globe, Menu, X } from 'lucide-react';
+import { Globe, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import type { AppPage } from '../data/taxData';
 
@@ -24,9 +24,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           onClick={() => handleNav('home', 'top')}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-md text-left hover:opacity-90 transition-opacity"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-light-primary-container text-light-on-primary shrink-0">
-            <Calculator className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <img src="/favicon.svg" alt="TaxCalc USA logo" className="h-9 w-9 rounded-[10px] shadow-sm shrink-0" width={36} height={36} />
           <span className="font-headline text-[18px] font-bold tracking-tight text-light-primary whitespace-nowrap shrink-0">
             TaxCalc USA
           </span>
