@@ -1,0 +1,6 @@
+{
+  "name": "USA Sales Tax Calculator",
+  "description": "Free 2026 USA sales tax calculator for all 50 states and DC with add/reverse tax modes, searchable state rates table, California city guide, and Adsterra-safe layout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

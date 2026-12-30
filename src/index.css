@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Stitch Design Tokens */
+  --color-emerald-accent: #059669;
+  --color-emerald-tint: #ECFDF5;
+  --color-navy-anchor: #0F2544;
+  --color-warning-amber: #B45309;
+  --color-warning-tint: #FEF3C7;
+
+  --color-light-primary: #001028;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0F2544;
+  --color-light-on-primary-container: #E2E8F0;
+  --color-light-secondary: #006C4A;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D1FAE5;
+  --color-light-on-secondary-container: #004D34;
+  --color-light-background: #FBF9FC;
+  --color-light-on-background: #1B1B1E;
+  --color-light-surface: #FBF9FC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F3F6;
+  --color-light-surface-container: #EFEDF0;
+  --color-light-surface-container-high: #E9E7EB;
+  --color-light-surface-container-highest: #E3E2E5;
+  --color-light-on-surface: #1B1B1E;
+  --color-light-surface-variant: #E1E2EB;
+  --color-light-on-surface-variant: #44474E;
+  --color-light-outline: #74777E;
+  --color-light-outline-variant: #C4C6CF;
+  --color-light-error: #BA1A1A;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  /* Typography */
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  /* Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FBF9FC;
+    color: #1B1B1E;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #006C4A;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Remove number input spinners slightly or keep crisp */
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header,
+  footer,
+  .ad-slot,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #001028 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

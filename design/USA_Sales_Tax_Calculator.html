@@ -1,0 +1,930 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USA Sales Tax Calculator (2026 Rates) — TaxCalc USA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11c52212fb784fdc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#059669',
+        'emerald-tint': '#ECFDF5',
+        'navy-anchor': '#0F2544',
+        'warning-amber': '#B45309',
+        'warning-tint': '#FEF3C7',
+        'light-primary': '#001028',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F2544',
+        'light-on-primary-container': '#E2E8F0',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1FAE5',
+        'light-on-secondary-container': '#004D34',
+        'light-tertiary': '#1C0C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#3A1E00',
+        'light-on-tertiary-container': '#FDE6D2',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF9FC',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777E',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B3C7EE',
+        'dark-primary': '#B3C7EE',
+        'dark-on-primary': '#1C3150',
+        'dark-primary-container': '#0F2544',
+        'dark-on-primary-container': '#E2E8F0',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#005137',
+        'dark-on-secondary-container': '#BEFFDC',
+        'dark-tertiary': '#EFBD8F',
+        'dark-on-tertiary': '#482907',
+        'dark-tertiary-container': '#3A1E00',
+        'dark-on-tertiary-container': '#FFDCBF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#39393C',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#303033',
+        'dark-inverse-primary': '#4B5F81',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media print {
+      header, footer, .ad-slot, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5">
+      <div class="flex items-center gap-3">
+        <a href="#top" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary rounded">
+          <span class="flex h-9 w-9 items-center justify-center rounded bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">calculate</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">TaxCalc USA</span>
+        </a>
+        <span data-design-text-token="label-sm" class="rounded-full bg-emerald-tint px-2.5 py-0.5 font-label text-label-sm text-light-secondary border border-light-secondary/20">2026 rates</span>
+      </div>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+        <a href="#calculator" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:text-light-primary transition-colors duration-state-change">Calculator</a>
+        <a href="#state-rates" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">State Rates</a>
+        <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How It Works</a>
+        <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#state-rates" data-design-text-token="label-md" class="hidden sm:inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5 font-label text-label-md text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          <span>All 50 States + DC</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 mx-auto w-full max-w-7xl px-6 py-8 flex flex-col gap-10">
+
+    <!-- Breadcrumb & Hero -->
+    <section class="flex flex-col gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
+        <a href="#top" class="hover:text-light-primary">Home</a>
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+        <a href="#top" class="hover:text-light-primary">Calculators</a>
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+        <span class="font-label text-label-md text-light-primary">USA Sales Tax Calculator</span>
+      </nav>
+
+      <div class="flex flex-col gap-2 max-w-3xl">
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-primary text-balance">USA Sales Tax Calculator</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          Calculate exact sales tax, reverse pre-tax price, and grand total across all 50 US states plus Washington, DC using 2026 state and estimated local rates.
+        </p>
+      </div>
+    </section>
+
+    <!-- Adsterra-Safe 728x90 Leaderboard (Below Hero, Never Above H1) -->
+    <section aria-label="Advertisement" class="ad-slot flex flex-col items-center justify-center rounded-md border border-light-outline-variant bg-light-surface-container-low py-3 px-4">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider mb-1.5">Advertisement</span>
+      <div class="flex items-center justify-center rounded border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant" style="width: 728px; max-width: 100%; height: 90px;">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Adsterra 728 × 90 Leaderboard Slot (Below Hero)</span>
+      </div>
+    </section>
+
+    <!-- Main Calculator + Right Sidebar -->
+    <section id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Main Calculator Card (8 Columns) -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 md:p-8 shadow-sm flex flex-col gap-6">
+          <!-- Mode Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Calculation mode" class="inline-flex w-full rounded-md bg-light-surface-container-low p-1 border border-light-outline-variant">
+              <button role="tab" id="tab-add-tax" aria-selected="true" aria-controls="calculator-body" tabindex="0" type="button" onclick="setMode(&#39;add&#39;)" class="flex-1 rounded py-2.5 px-4 text-center bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Tax</span>
+              </button>
+              <button role="tab" id="tab-remove-tax" aria-selected="false" aria-controls="calculator-body" tabindex="-1" type="button" onclick="setMode(&#39;reverse&#39;)" class="flex-1 rounded py-2.5 px-4 text-center text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Remove Tax (Reverse)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Two-Column Calculator Split: Inputs (Left) + Live Results (Right) -->
+          <div id="calculator-body" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+
+            <!-- Inputs Column (6 cols) -->
+            <div class="md:col-span-6 flex flex-col gap-4">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span id="amount-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Purchase Amount (Pre-Tax)</span>
+                <div class="relative flex items-center">
+                  <span class="pointer-events-none absolute left-3.5 font-label text-label-lg text-light-on-surface-variant" aria-hidden="true">$</span>
+                  <input id="input-amount" type="number" value="100.00" step="0.01" min="0" inputmode="decimal" oninput="calculate()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-8 pr-3.5 py-2.5 font-body text-body-lg font-semibold text-light-primary tabular-nums focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">State (50 States + DC)</span>
+                <select id="input-state" onchange="onStateChange()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20"></select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-3">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">City / ZIP (Optional)</span>
+                  <input id="input-city" type="text" placeholder="e.g. 90001" oninput="calculate()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Custom Rate %</span>
+                  <input id="input-custom-rate" type="number" step="0.01" min="0" max="25" placeholder="Override" oninput="calculate()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Quantity</span>
+                  <input id="input-qty" type="number" value="1" min="1" step="1" oninput="calculate()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Discount (%)</span>
+                  <input id="input-discount" type="number" value="0" min="0" max="100" step="0.5" oninput="calculate()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-2 rounded-md border border-light-outline-variant bg-light-surface-container-low p-3.5">
+                <div class="flex items-center justify-between gap-3">
+                  <label class="flex-1 flex flex-col gap-1">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Shipping Amount ($)</span>
+                    <input id="input-shipping" type="number" value="0.00" min="0" step="0.01" oninput="calculate()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+                  </label>
+                  <label class="flex items-center gap-2 pt-5 cursor-pointer select-none">
+                    <input id="input-shipping-taxable" type="checkbox" checked onchange="calculate()" class="h-4 w-4 rounded border-light-outline text-light-secondary focus:ring-light-secondary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Shipping is taxable</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Primary & Reset Actions -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="calculate()" class="flex-1 inline-flex items-center justify-center gap-2 rounded bg-light-secondary px-5 py-2.5 text-light-on-secondary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-navy-anchor focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">calculate</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Calculate</span>
+                </button>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetCalculator()" class="inline-flex items-center justify-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Results Column (6 cols) -->
+            <div class="md:col-span-6 flex flex-col gap-4 rounded-md border border-light-outline-variant bg-light-surface-container-low p-5">
+              <div class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+                <div>
+                  <span id="res-total-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wide">Grand Total</span>
+                  <div id="res-grand-total" data-design-text-token="display-md" class="font-headline text-display-md text-light-primary tabular-nums">$108.85</div>
+                </div>
+                <!-- Mini Donut SVG -->
+                <div class="flex items-center gap-2.5">
+                  <svg width="56" height="56" viewBox="0 0 36 36" aria-hidden="true" class="shrink-0">
+                    <circle cx="18" cy="18" r="15.915" fill="none" stroke="#E1E2EB" stroke-width="4.5"></circle>
+                    <circle id="donut-tax" cx="18" cy="18" r="15.915" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="8.1 91.9" stroke-dashoffset="25" transform="rotate(-90 18 18)"></circle>
+                    <circle id="donut-base" cx="18" cy="18" r="15.915" fill="none" stroke="#0F2544" stroke-width="4.5" stroke-dasharray="91.9 8.1" stroke-dashoffset="16.9" transform="rotate(-90 18 18)"></circle>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Visual Price Breakdown Bar -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex h-2.5 w-full overflow-hidden rounded-full bg-light-surface-variant">
+                  <div id="bar-base" class="bg-navy-anchor transition-all duration-state-change" style="width: 91.87%"></div>
+                  <div id="bar-tax" class="bg-emerald-accent transition-all duration-state-change" style="width: 8.13%"></div>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-navy-anchor"></span>Base + Shipping</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-emerald-accent"></span>Sales Tax</span>
+                </div>
+              </div>
+
+              <!-- Breakdown Rows -->
+              <dl class="grid grid-cols-2 gap-y-2 text-body-md border-t border-light-outline-variant pt-3">
+                <dt class="text-light-on-surface-variant">Subtotal</dt>
+                <dd id="res-subtotal" class="text-right font-semibold text-light-primary tabular-nums">$100.00</dd>
+
+                <dt class="text-light-on-surface-variant">Discount</dt>
+                <dd id="res-discount" class="text-right text-light-secondary tabular-nums">-$0.00</dd>
+
+                <dt class="text-light-on-surface-variant">Taxable Amount</dt>
+                <dd id="res-taxable" class="text-right font-semibold text-light-primary tabular-nums">$100.00</dd>
+
+                <dt class="text-light-on-surface-variant">State Rate</dt>
+                <dd id="res-state-rate" class="text-right tabular-nums text-light-on-surface">7.25%</dd>
+
+                <dt class="text-light-on-surface-variant">Est. Local Rate</dt>
+                <dd id="res-local-rate" class="text-right tabular-nums text-light-on-surface">1.60%</dd>
+
+                <dt class="text-light-on-surface-variant">Combined Rate</dt>
+                <dd id="res-combined-rate" class="text-right font-semibold tabular-nums text-light-primary">8.85%</dd>
+
+                <dt class="font-semibold text-light-primary border-t border-light-outline-variant pt-2">Sales Tax Amount</dt>
+                <dd id="res-tax-amount" class="text-right font-bold text-light-secondary tabular-nums border-t border-light-outline-variant pt-2">$8.85</dd>
+              </dl>
+
+              <!-- Copyable Receipt Summary -->
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-3">
+                <div class="flex items-center justify-between mb-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Receipt Summary</span>
+                  <span id="copy-toast" class="font-label text-label-sm text-light-secondary hidden">Copied!</span>
+                </div>
+                <p id="res-receipt" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums break-words">
+                  CA (8.85%) | Subtotal: $100.00 | Tax: $8.85 | Total: $108.85
+                </p>
+              </div>
+
+              <!-- Utility Buttons -->
+              <div class="flex flex-wrap gap-2 no-print">
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="copyReceipt()" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy Result</span>
+                </button>
+                <button type="button" onclick="window.print()" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">print</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Print / PDF</span>
+                </button>
+                <button type="button" onclick="shareResult()" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="flex items-start gap-2.5 rounded border border-light-outline-variant bg-light-surface-container-low px-4 py-3 text-body-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-lg text-warning-amber shrink-0" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm">
+              <strong>Estimates only:</strong> Local city, county, and special district tax rates vary by street address and product category (e.g., groceries, clothing, or digital goods). Always verify final rates with official state Department of Revenue sources.
+            </p>
+          </div>
+        </article>
+
+        <!-- Quick Example Cards -->
+        <section aria-labelledby="examples-heading" class="flex flex-col gap-3">
+          <h2 id="examples-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Quick State Examples ($100 Purchase)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <button type="button" onclick="loadExample(&#39;CA&#39;, 100)" class="text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2 hover:border-light-secondary transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">California</span>
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8.85% combined · Total <strong class="text-light-primary">$108.85</strong></p>
+            </button>
+
+            <button type="button" onclick="loadExample(&#39;TX&#39;, 100)" class="text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2 hover:border-light-secondary transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Texas</span>
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8.20% combined · Total <strong class="text-light-primary">$108.20</strong></p>
+            </button>
+
+            <button type="button" onclick="loadExample(&#39;NY&#39;, 100)" class="text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2 hover:border-light-secondary transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">New York</span>
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8.53% combined · Total <strong class="text-light-primary">$108.53</strong></p>
+            </button>
+
+            <button type="button" onclick="loadExample(&#39;FL&#39;, 100)" class="text-left rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-4 flex flex-col justify-between gap-2 hover:border-light-secondary transition-colors duration-state-change h-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Florida</span>
+                <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">7.02% combined · Total <strong class="text-light-primary">$107.02</strong></p>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar (4 Columns) -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <!-- Adsterra 300x250 Medium Rectangle (Generous spacing from calculator) -->
+        <div class="ad-slot rounded-lg border border-light-outline-variant bg-light-surface-container-low p-5 flex flex-col items-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider mb-2">Advertisement</span>
+          <div class="flex items-center justify-center rounded border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant" style="width: 300px; max-width: 100%; height: 250px;">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-center px-4">Adsterra 300 × 250 Sidebar Unit</span>
+          </div>
+        </div>
+
+        <!-- No-Tax States Highlight Card -->
+        <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">verified</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">5 No-Sales-Tax States</h3>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            These five states levy 0.00% statewide general sales tax in 2026:
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="loadExample(&#39;OR&#39;, 100)" class="rounded-full bg-emerald-tint px-3 py-1 font-label text-label-md text-light-secondary hover:bg-light-secondary-container">Oregon (0%)</button>
+            <button type="button" onclick="loadExample(&#39;MT&#39;, 100)" class="rounded-full bg-emerald-tint px-3 py-1 font-label text-label-md text-light-secondary hover:bg-light-secondary-container">Montana (0%)</button>
+            <button type="button" onclick="loadExample(&#39;NH&#39;, 100)" class="rounded-full bg-emerald-tint px-3 py-1 font-label text-label-md text-light-secondary hover:bg-light-secondary-container">New Hampshire (0%)</button>
+            <button type="button" onclick="loadExample(&#39;DE&#39;, 100)" class="rounded-full bg-emerald-tint px-3 py-1 font-label text-label-md text-light-secondary hover:bg-light-secondary-container">Delaware (0%)</button>
+            <button type="button" onclick="loadExample(&#39;AK&#39;, 100)" class="rounded-full bg-emerald-tint px-3 py-1 font-label text-label-md text-light-secondary hover:bg-light-secondary-container">Alaska (0% state*)</button>
+          </div>
+        </div>
+
+        <!-- Related Calculators Internal Links -->
+        <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Related Calculators</h3>
+          <ul class="divide-y divide-light-outline-variant/60">
+            <li><a href="#mortgage" class="flex items-center justify-between py-2.5 text-body-md text-light-on-surface hover:text-light-secondary"><span>Mortgage Calculator</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></a></li>
+            <li><a href="#hourly-to-salary" class="flex items-center justify-between py-2.5 text-body-md text-light-on-surface hover:text-light-secondary"><span>Hourly to Salary Calculator</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></a></li>
+            <li><a href="#overtime-pay" class="flex items-center justify-between py-2.5 text-body-md text-light-on-surface hover:text-light-secondary"><span>Overtime Pay Calculator</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></a></li>
+            <li><a href="#student-loan" class="flex items-center justify-between py-2.5 text-body-md text-light-on-surface hover:text-light-secondary"><span>Student Loan Calculator</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></a></li>
+            <li><a href="#401k" class="flex items-center justify-between py-2.5 text-body-md text-light-on-surface hover:text-light-secondary"><span>401k Retirement Calculator</span><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Adsterra Compliance Note -->
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-4 text-body-sm text-light-on-surface-variant">
+          <p class="font-label text-label-md text-light-primary mb-1">Adsterra Publisher Compliance Note</p>
+          <p>All ad placements are spaced outside calculator controls, clearly labeled &#34;Advertisement&#34;, and avoid popunders, sticky overlays, or incentivized clicks. Privacy Policy, Terms, and Contact pages must be live prior to Adsterra domain approval.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- State Sales Tax Rates Table (All 50 States + DC, Searchable & Sortable) -->
+    <section id="state-rates" class="flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">2026 Sales Tax Rates by State</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Search or sort all 50 states and DC. No-tax states (Oregon, Montana, New Hampshire, Delaware, Alaska) are highlighted in emerald.
+          </p>
+        </div>
+        <div class="w-full md:w-72">
+          <label class="relative flex items-center">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3 text-body-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="state-search" type="search" placeholder="Filter by state or note..." oninput="renderTable()" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20">
+          </label>
+        </div>
+      </div>
+
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden shadow-sm">
+        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 z-10 bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-light-primary">
+                  <button type="button" onclick="sortTable(&#39;name&#39;)" class="inline-flex items-center gap-1 font-label text-label-md hover:text-light-secondary">
+                    <span>State</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">swap_vert</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-light-primary text-right">
+                  <button type="button" onclick="sortTable(&#39;state&#39;)" class="inline-flex items-center gap-1 font-label text-label-md hover:text-light-secondary">
+                    <span>State Rate</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">swap_vert</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-light-primary text-right">
+                  <button type="button" onclick="sortTable(&#39;local&#39;)" class="inline-flex items-center gap-1 font-label text-label-md hover:text-light-secondary">
+                    <span>Avg. Local Rate</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">swap_vert</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-light-primary text-right">
+                  <button type="button" onclick="sortTable(&#39;combined&#39;)" class="inline-flex items-center gap-1 font-label text-label-md hover:text-light-secondary">
+                    <span>Combined Rate</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">swap_vert</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Notes</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="states-tbody" class="divide-y divide-light-outline-variant/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adsterra-Safe In-Content Slot (Between Rates Table and FAQ) -->
+    <section aria-label="Advertisement" class="ad-slot flex flex-col items-center justify-center rounded-md border border-light-outline-variant bg-light-surface-container-low py-4 px-4">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider mb-1.5">Advertisement</span>
+      <div class="flex items-center justify-center rounded border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant" style="width: 728px; max-width: 100%; height: 90px;">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Adsterra In-Content Banner Slot (Between Rates Table &amp; FAQ)</span>
+      </div>
+    </section>
+
+    <!-- How Sales Tax Is Calculated -->
+    <section id="how-it-works" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-3">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">How Sales Tax Is Calculated</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          To add sales tax to a purchase, apply any pre-tax discount first, add taxable shipping if applicable, and multiply by the combined state and local rate.
+        </p>
+        <div class="rounded bg-light-surface-container-low p-3.5 font-mono text-mono-sm text-light-primary">
+          Sales Tax = Taxable Amount × (Combined Rate ÷ 100)<br>
+          Grand Total = Taxable Amount + Sales Tax
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+          <strong>Worked example (Texas, 8.20%):</strong> A $100.00 item with $0.00 shipping = $100.00 × 0.082 = $8.20 tax → <strong>$108.20 total</strong>.
+        </p>
+      </article>
+
+      <article class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-3">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Reverse Sales Tax Formula</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          When you only know the final receipt total and want to find the original pre-tax price, divide the total by 1 plus the decimal tax rate.
+        </p>
+        <div class="rounded bg-light-surface-container-low p-3.5 font-mono text-mono-sm text-light-primary">
+          Pre-Tax Price = Grand Total ÷ (1 + Combined Rate ÷ 100)<br>
+          Tax Paid = Grand Total − Pre-Tax Price
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+          <strong>Worked example (California, 8.85%):</strong> A $108.85 receipt ÷ 1.0885 = $100.00 pre-tax → <strong>$8.85 tax paid</strong>.
+        </p>
+      </article>
+    </section>
+
+    <!-- FAQ Accordion (8 SEO Questions) -->
+    <section id="faq" class="flex flex-col gap-4">
+      <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">Frequently Asked Questions</h2>
+      <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-light-outline-variant rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+        <details class="group" open>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">1. How do I calculate sales tax on a purchase?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Multiply your taxable subtotal by the combined state and local tax rate (e.g., $100 × 0.0885 = $8.85), then add the tax to the subtotal for the final price ($108.85).</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">2. How does a reverse sales tax calculator work?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Select the &#34;Remove Tax (Reverse)&#34; tab and enter your tax-included total. The calculator divides by (1 + tax rate) to extract the pre-tax price and exact tax amount.</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">3. Which US states have no sales tax in 2026?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Five states charge 0% statewide general sales tax: Oregon, Montana, New Hampshire, Delaware, and Alaska (though some Alaska municipalities levy local sales tax).</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">4. Which states have the highest and lowest combined sales tax rates?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Louisiana, Tennessee, Arkansas, Washington, and California consistently rank among the highest average combined rates (8.85%–9.56%), while the five no-tax states and Colorado (2.90% state base) sit at the lowest end.</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">5. Is sales tax charged on shipping and handling?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">It depends on the state. Many states tax shipping when included as part of a taxable sale, while others exempt separately stated delivery charges. Use the &#34;Shipping is taxable&#34; toggle to match your state&#39;s rule.</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">6. How is sales tax calculated after a discount or coupon?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Seller discounts and store coupons reduce the taxable price before tax is applied. Manufacturer rebates may still be taxed on the full price in certain states.</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">7. Why do city and county rates differ from the state rate?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Thirty-eight states allow counties, cities, and transit districts to add local sales taxes on top of the statewide base rate, creating thousands of local rate combinations.</div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-light-surface-container-low">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">8. Are groceries, clothing, or digital goods exempt?</h3>
+            <span class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-4 text-body-md text-light-on-surface-variant">Most states exempt unprepared groceries and prescription drugs, and several exempt clothing under a price threshold. Digital products and SaaS taxation varies widely by state.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SEO Implementation Notes (For Google AI Studio / GitHub / Cloudflare Pages) -->
+    <section class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-5 flex flex-col gap-2">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">SEO &amp; Deployment Implementation Notes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-body-sm text-light-on-surface-variant">
+        <div>
+          <p><strong class="text-light-primary">Meta Title:</strong> USA Sales Tax Calculator (2026) — All 50 States + Reverse Tax</p>
+          <p><strong class="text-light-primary">Meta Description:</strong> Free 2026 USA sales tax calculator by state. Add or remove sales tax, estimate local rates, and print receipts for all 50 states + DC.</p>
+        </div>
+        <div>
+          <p><strong class="text-light-primary">Structured Data:</strong> Embed <code class="font-mono text-mono-sm">WebApplication</code> + <code class="font-mono text-mono-sm">FAQPage</code> JSON-LD in <code class="font-mono text-mono-sm">&lt;head&gt;</code>.</p>
+          <p><strong class="text-light-primary">Stack:</strong> Static HTML/JS in Google AI Studio → GitHub → Cloudflare Pages edge CDN.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant bg-light-primary-container text-light-on-primary-container mt-12">
+    <div class="mx-auto max-w-7xl px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">TaxCalc USA</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Fast, accurate 2026 US sales tax estimates for shoppers, freelancers, and small businesses.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">Calculators</span>
+        <a href="#calculator" class="text-body-sm hover:text-light-on-primary">USA Sales Tax Calculator</a>
+        <a href="#state-rates" class="text-body-sm hover:text-light-on-primary">Sales Tax by State</a>
+        <a href="#how-it-works" class="text-body-sm hover:text-light-on-primary">Reverse Sales Tax</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">Financial Tools</span>
+        <a href="#mortgage" class="text-body-sm hover:text-light-on-primary">Mortgage Calculator</a>
+        <a href="#hourly-to-salary" class="text-body-sm hover:text-light-on-primary">Hourly to Salary</a>
+        <a href="#overtime-pay" class="text-body-sm hover:text-light-on-primary">Overtime Pay</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary">Legal &amp; Trust</span>
+        <a href="#about" class="text-body-sm hover:text-light-on-primary">About</a>
+        <a href="#privacy" class="text-body-sm hover:text-light-on-primary">Privacy Policy</a>
+        <a href="#terms" class="text-body-sm hover:text-light-on-primary">Terms of Use</a>
+        <a href="#disclaimer" class="text-body-sm hover:text-light-on-primary">Disclaimer &amp; Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-light-on-primary-container/20 py-4 text-center text-body-sm text-light-on-primary-container">
+      © 2026 TaxCalc USA. All rights reserved. Estimates only — verify with official state revenue agencies.
+    </div>
+  </footer>
+
+  <script>
+    const STATES = [
+      { code: 'AL', name: 'Alabama', state: 4.00, local: 5.29, note: 'Local rates vary widely by county/city' },
+      { code: 'AK', name: 'Alaska', state: 0.00, local: 1.82, note: 'No-Tax State (local municipal taxes up to 7.5%)' },
+      { code: 'AZ', name: 'Arizona', state: 5.60, local: 2.78, note: 'Transaction privilege tax applies' },
+      { code: 'AR', name: 'Arkansas', state: 6.50, local: 2.95, note: 'One of the highest combined averages' },
+      { code: 'CA', name: 'California', state: 7.25, local: 1.60, note: 'Highest state base rate; districts up to 10.75%' },
+      { code: 'CO', name: 'Colorado', state: 2.90, local: 4.91, note: 'Lowest state rate with local add-ons' },
+      { code: 'CT', name: 'Connecticut', state: 6.35, local: 0.00, note: 'Uniform statewide rate; no local tax' },
+      { code: 'DE', name: 'Delaware', state: 0.00, local: 0.00, note: 'No-Tax State (0% state & local)' },
+      { code: 'DC', name: 'District of Columbia', state: 6.00, local: 0.00, note: 'Uniform DC rate; higher on dining/alcohol' },
+      { code: 'FL', name: 'Florida', state: 6.00, local: 1.02, note: 'County discretionary surtax up to 2.5%' },
+      { code: 'GA', name: 'Georgia', state: 4.00, local: 3.38, note: 'County SPLOST & local options' },
+      { code: 'HI', name: 'Hawaii', state: 4.00, local: 0.50, note: 'General Excise Tax (GET) system' },
+      { code: 'ID', name: 'Idaho', state: 6.00, local: 0.03, note: 'Minimal resort city local taxes' },
+      { code: 'IL', name: 'Illinois', state: 6.25, local: 2.60, note: 'High combined rates in Cook County/Chicago' },
+      { code: 'IN', name: 'Indiana', state: 7.00, local: 0.00, note: 'Uniform 7% statewide rate' },
+      { code: 'IA', name: 'Iowa', state: 6.00, local: 0.94, note: '1% local option in most counties' },
+      { code: 'KS', name: 'Kansas', state: 6.50, local: 2.25, note: 'Reduced rate on groceries' },
+      { code: 'KY', name: 'Kentucky', state: 6.00, local: 0.00, note: 'Uniform statewide rate; groceries exempt' },
+      { code: 'LA', name: 'Louisiana', state: 4.45, local: 5.11, note: 'Highest average combined rate in US' },
+      { code: 'ME', name: 'Maine', state: 5.50, local: 0.00, note: 'Uniform statewide rate' },
+      { code: 'MD', name: 'Maryland', state: 6.00, local: 0.00, note: 'Uniform statewide rate' },
+      { code: 'MA', name: 'Massachusetts', state: 6.25, local: 0.00, note: 'Clothing under $175 exempt' },
+      { code: 'MI', name: 'Michigan', state: 6.00, local: 0.00, note: 'Uniform statewide rate; groceries exempt' },
+      { code: 'MN', name: 'Minnesota', state: 6.875, local: 1.15, note: 'Clothing & groceries generally exempt' },
+      { code: 'MS', name: 'Mississippi', state: 7.00, local: 0.07, note: 'Groceries taxed at full state rate' },
+      { code: 'MO', name: 'Missouri', state: 4.225, local: 4.16, note: 'Extensive city/county district taxes' },
+      { code: 'MT', name: 'Montana', state: 0.00, local: 0.00, note: 'No-Tax State (0% state & local)' },
+      { code: 'NE', name: 'Nebraska', state: 5.50, local: 1.47, note: 'Local city rates up to 2.0%' },
+      { code: 'NV', name: 'Nevada', state: 6.85, local: 1.39, note: 'Clark County (Las Vegas) 8.375%' },
+      { code: 'NH', name: 'New Hampshire', state: 0.00, local: 0.00, note: 'No-Tax State (0% general sales tax)' },
+      { code: 'NJ', name: 'New Jersey', state: 6.625, local: 0.00, note: '3.3125% in Urban Enterprise Zones' },
+      { code: 'NM', name: 'New Mexico', state: 4.875, local: 2.75, note: 'Gross Receipts Tax (GRT) structure' },
+      { code: 'NY', name: 'New York', state: 4.00, local: 4.53, note: 'NYC combined 8.875%; clothing <$110 exempt' },
+      { code: 'NC', name: 'North Carolina', state: 4.75, local: 2.25, note: 'County rates 2.0% to 2.75%' },
+      { code: 'ND', name: 'North Dakota', state: 5.00, local: 2.04, note: 'Local city/county additions' },
+      { code: 'OH', name: 'Ohio', state: 5.75, local: 1.49, note: 'County transit & permissive taxes' },
+      { code: 'OK', name: 'Oklahoma', state: 4.50, local: 4.49, note: 'High municipal rates' },
+      { code: 'OR', name: 'Oregon', state: 0.00, local: 0.00, note: 'No-Tax State (0% state & local)' },
+      { code: 'PA', name: 'Pennsylvania', state: 6.00, local: 0.34, note: '8% in Philadelphia; 7% Allegheny County' },
+      { code: 'RI', name: 'Rhode Island', state: 7.00, local: 0.00, note: 'Uniform statewide rate' },
+      { code: 'SC', name: 'South Carolina', state: 6.00, local: 1.50, note: 'Local option taxes up to 3%' },
+      { code: 'SD', name: 'South Dakota', state: 4.20, local: 1.91, note: 'Broad tax base including services' },
+      { code: 'TN', name: 'Tennessee', state: 7.00, local: 2.55, note: 'Among highest combined rates (~9.55%)' },
+      { code: 'TX', name: 'Texas', state: 6.25, local: 1.95, note: 'Combined capped at 8.25%' },
+      { code: 'UT', name: 'Utah', state: 6.10, local: 1.15, note: 'Includes 1.25% mandatory local portion' },
+      { code: 'VT', name: 'Vermont', state: 6.00, local: 0.36, note: '1% local option in select towns' },
+      { code: 'VA', name: 'Virginia', state: 5.30, local: 0.47, note: '6.0% in Northern VA & Hampton Roads' },
+      { code: 'WA', name: 'Washington', state: 6.50, local: 2.88, note: 'Seattle combined rate exceeds 10.25%' },
+      { code: 'WV', name: 'West Virginia', state: 6.00, local: 0.57, note: 'Municipal 1% sales taxes in select cities' },
+      { code: 'WI', name: 'Wisconsin', state: 5.00, local: 0.43, note: 'County 0.5% + Milwaukee local taxes' },
+      { code: 'WY', name: 'Wyoming', state: 4.00, local: 1.44, note: 'County option taxes up to 2%' }
+    ];
+
+    const NO_TAX_CODES = new Set(['OR', 'MT', 'NH', 'DE', 'AK']);
+    let currentMode = 'add';
+    let sortKey = 'name';
+    let sortAsc = true;
+
+    const selectEl = document.getElementById('input-state');
+    STATES.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.code;
+      const combined = (s.state + s.local).toFixed(2);
+      opt.textContent = `${s.name} (${combined}%)`;
+      if (s.code === 'CA') opt.selected = true;
+      selectEl.appendChild(opt);
+    });
+
+    function setMode(mode) {
+      currentMode = mode;
+      const addTab = document.getElementById('tab-add-tax');
+      const remTab = document.getElementById('tab-remove-tax');
+      const amtLabel = document.getElementById('amount-label');
+      const resLabel = document.getElementById('res-total-label');
+      if (mode === 'add') {
+        addTab.setAttribute('aria-selected', 'true');
+        addTab.className = 'flex-1 rounded py-2.5 px-4 text-center bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change';
+        remTab.setAttribute('aria-selected', 'false');
+        remTab.className = 'flex-1 rounded py-2.5 px-4 text-center text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change';
+        amtLabel.textContent = 'Purchase Amount (Pre-Tax)';
+        resLabel.textContent = 'Grand Total';
+      } else {
+        remTab.setAttribute('aria-selected', 'true');
+        remTab.className = 'flex-1 rounded py-2.5 px-4 text-center bg-light-primary-container text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change';
+        addTab.setAttribute('aria-selected', 'false');
+        addTab.className = 'flex-1 rounded py-2.5 px-4 text-center text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change';
+        amtLabel.textContent = 'Final Receipt Total (Tax-Included)';
+        resLabel.textContent = 'Pre-Tax Price';
+      }
+      calculate();
+    }
+
+    function onStateChange() {
+      document.getElementById('input-custom-rate').value = '';
+      calculate();
+    }
+
+    function loadExample(code, amount) {
+      document.getElementById('input-state').value = code;
+      document.getElementById('input-amount').value = amount.toFixed(2);
+      document.getElementById('input-custom-rate').value = '';
+      document.getElementById('input-qty').value = 1;
+      document.getElementById('input-discount').value = 0;
+      document.getElementById('input-shipping').value = '0.00';
+      setMode('add');
+    }
+
+    function resetCalculator() {
+      loadExample('CA', 100);
+      document.getElementById('input-city').value = '';
+      document.getElementById('input-shipping-taxable').checked = true;
+    }
+
+    function fmt(n) {
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calculate() {
+      const code = document.getElementById('input-state').value;
+      const st = STATES.find(x => x.code === code) || STATES[4];
+      const amount = Math.max(0, parseFloat(document.getElementById('input-amount').value) || 0);
+      const qty = Math.max(1, parseInt(document.getElementById('input-qty').value, 10) || 1);
+      const discPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('input-discount').value) || 0));
+      const shipping = Math.max(0, parseFloat(document.getElementById('input-shipping').value) || 0);
+      const shipTaxable = document.getElementById('input-shipping-taxable').checked;
+      const customVal = parseFloat(document.getElementById('input-custom-rate').value);
+
+      const stateRate = !isNaN(customVal) ? customVal : st.state;
+      const localRate = !isNaN(customVal) ? 0 : st.local;
+      const combinedRate = !isNaN(customVal) ? customVal : (st.state + st.local);
+      const rateDec = combinedRate / 100;
+
+      let subtotal = amount * qty;
+      let discountAmt = subtotal * (discPct / 100);
+      let afterDiscount = subtotal - discountAmt;
+      let taxableBase = afterDiscount + (shipTaxable ? shipping : 0);
+      let taxAmt = 0;
+      let grandTotal = 0;
+
+      if (currentMode === 'add') {
+        taxAmt = taxableBase * rateDec;
+        grandTotal = afterDiscount + shipping + taxAmt;
+        document.getElementById('res-grand-total').textContent = fmt(grandTotal);
+      } else {
+        const preTaxTotal = (amount * qty) / (1 + rateDec);
+        taxAmt = (amount * qty) - preTaxTotal;
+        taxableBase = preTaxTotal;
+        grandTotal = amount * qty;
+        document.getElementById('res-grand-total').textContent = fmt(preTaxTotal);
+      }
+
+      document.getElementById('res-subtotal').textContent = fmt(subtotal);
+      document.getElementById('res-discount').textContent = '-' + fmt(discountAmt);
+      document.getElementById('res-taxable').textContent = fmt(taxableBase);
+      document.getElementById('res-state-rate').textContent = stateRate.toFixed(2) + '%';
+      document.getElementById('res-local-rate').textContent = localRate.toFixed(2) + '%';
+      document.getElementById('res-combined-rate').textContent = combinedRate.toFixed(2) + '%';
+      document.getElementById('res-tax-amount').textContent = fmt(taxAmt);
+
+      const totalForChart = Math.max(0.01, taxableBase + taxAmt);
+      const basePct = (taxableBase / totalForChart) * 100;
+      const taxPct = 100 - basePct;
+      document.getElementById('bar-base').style.width = basePct.toFixed(2) + '%';
+      document.getElementById('bar-tax').style.width = taxPct.toFixed(2) + '%';
+      document.getElementById('donut-tax').setAttribute('stroke-dasharray', `${taxPct.toFixed(1)} ${basePct.toFixed(1)}`);
+      document.getElementById('donut-base').setAttribute('stroke-dasharray', `${basePct.toFixed(1)} ${taxPct.toFixed(1)}`);
+      document.getElementById('donut-base').setAttribute('stroke-dashoffset', (25 - taxPct).toFixed(1));
+
+      document.getElementById('res-receipt').textContent =
+        `${st.code} (${combinedRate.toFixed(2)}%) | Taxable: ${fmt(taxableBase)} | Tax: ${fmt(taxAmt)} | Total: ${fmt(currentMode === 'add' ? grandTotal : amount * qty)}`;
+    }
+
+    function copyReceipt() {
+      const txt = document.getElementById('res-receipt').textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 1800);
+    }
+
+    function shareResult() {
+      const txt = document.getElementById('res-receipt').textContent.trim();
+      if (navigator.share) {
+        navigator.share({ title: 'USA Sales Tax Calculation', text: txt }).catch(() => {});
+      } else {
+        copyReceipt();
+      }
+    }
+
+    function sortTable(key) {
+      if (sortKey === key) sortAsc = !sortAsc;
+      else { sortKey = key; sortAsc = true; }
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('state-search').value || '').toLowerCase();
+      const rows = STATES.filter(s =>
+        s.name.toLowerCase().includes(q) || s.note.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)
+      ).sort((a, b) => {
+        let va = sortKey === 'combined' ? (a.state + a.local) : a[sortKey];
+        let vb = sortKey === 'combined' ? (b.state + b.local) : b[sortKey];
+        if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+
+      const tbody = document.getElementById('states-tbody');
+      tbody.innerHTML = rows.map(s => {
+        const isNoTax = NO_TAX_CODES.has(s.code);
+        const combined = (s.state + s.local).toFixed(2);
+        return `
+          <tr class="${isNoTax ? 'bg-emerald-tint hover:bg-light-secondary-container/40' : 'bg-light-surface-container-lowest hover:bg-light-surface-container-low'} transition-colors duration-state-change cursor-pointer" onclick="loadExample('${s.code}', 100)">
+            <td class="px-4 py-3 font-label text-label-lg text-light-primary">${s.name}</td>
+            <td class="px-4 py-3 text-right font-body text-body-md tabular-nums text-light-primary">${s.state.toFixed(2)}%</td>
+            <td class="px-4 py-3 text-right font-body text-body-md tabular-nums text-light-on-surface-variant">${s.local.toFixed(2)}%</td>
+            <td class="px-4 py-3 text-right font-label text-label-lg tabular-nums text-light-primary">${combined}%</td>
+            <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">
+              ${isNoTax ? `<span class="inline-flex items-center rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-sm text-light-on-secondary-container mr-2">No-Tax State</span>` : ''}
+              ${s.note}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    renderTable();
+    calculate();
+  </script>
+
+
+</body></html>
